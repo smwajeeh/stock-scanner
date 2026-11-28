@@ -1,0 +1,11 @@
+date,type,ticker,old_ticker,etfs,detail
+2026-11-25,first run,,,,2465 tickers in the starting list
+2026-11-25,share class dropped,GOOG,,,kept GOOGL (share-class rule (listed pair))
+2026-11-25,share class dropped,FOX,,,kept FOXA (share-class rule (listed pair))
+2026-11-25,share class dropped,NWS,,,kept NWSA (share-class rule (listed pair))
+2026-11-25,share class dropped,BELFB,,,kept BELFA (share-class rule (keep Class A))
+2026-11-25,share class dropped,GEF.B,,,kept GEF (share-class rule (keep Class A))
+2026-11-25,share class dropped,LILAK,,,kept LILA (share-class rule (keep Class A))
+2026-11-25,share class dropped,METCB,,,kept METC (share-class rule (keep Class A))
+2026-11-25,share class dropped,RUSHB,,,kept RUSHA (share-class rule (keep Class A))
+2026-11-25,share class dropped,UA,,,kept UAA (share-class rule (keep Class A))
