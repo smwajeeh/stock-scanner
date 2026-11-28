@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-28",
+  "funds": [
+    {
+      "etf": "SPY",
+      "holdings": 503,
+      "source": "downloaded"
+    },
+    {
+      "etf": "QQQ",
+      "holdings": 101,
+      "source": "downloaded"
+    },
+    {
+      "etf": "IWM",
+      "holdings": 1956,
+      "source": "downloaded"
+    },
+    {
+      "etf": "DIA",
+      "holdings": 30,
+      "source": "downloaded"
+    }
+  ],
+  "result": "ok",
+  "unique_tickers": 2465,
+  "per_index": {
+    "SPY": 500,
+    "QQQ": 100,
+    "IWM": 1950,
+    "DIA": 30
+  },
+  "changes_today": []
+}
