@@ -9,3 +9,4 @@ date,type,ticker,old_ticker,etfs,detail
 2026-11-25,share class dropped,METCB,,,kept METC (share-class rule (keep Class A))
 2026-11-25,share class dropped,RUSHB,,,kept RUSHA (share-class rule (keep Class A))
 2026-11-25,share class dropped,UA,,,kept UAA (share-class rule (keep Class A))
+2026-12-01,removed,SITC,,IWM,SITE CENTERS left IWM

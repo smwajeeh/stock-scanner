@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-28",
+  "date": "2026-12-01",
   "funds": [
     {
       "etf": "SPY",
@@ -13,7 +13,7 @@
     },
     {
       "etf": "IWM",
-      "holdings": 1956,
+      "holdings": 1955,
       "source": "downloaded"
     },
     {
@@ -23,12 +23,21 @@
     }
   ],
   "result": "ok",
-  "unique_tickers": 2465,
+  "unique_tickers": 2464,
   "per_index": {
     "SPY": 500,
     "QQQ": 100,
-    "IWM": 1950,
+    "IWM": 1949,
     "DIA": 30
   },
-  "changes_today": []
+  "changes_today": [
+    {
+      "date": "2026-12-01",
+      "type": "removed",
+      "ticker": "SITC",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "SITE CENTERS left IWM"
+    }
+  ]
 }
