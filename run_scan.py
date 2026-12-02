@@ -89,18 +89,39 @@ if not a.no_4h:
         h4.update(cached(f"4h_{i // H4_CHUNK:02d}", lambda: get_4h_bars(part, str(today - timedelta(days=H4_DAYS)))))
         print(f"  4-hour bars: {min(i + H4_CHUNK, len(kept))}/{len(kept)}", flush=True)
 
-rows, charts = [], []
+names = dict(zip(master.ticker, master.name))
+
+
+def lvl(x):
+    return round(float(x), 2) if x is not None else None
+
+
+def stock_row(t, d, bias_d, bias_w, st_d, st_h4=None, liquid=True):
+    """One line of the all-stocks table, so the dashboard can look up any stock, not just picks."""
+    c = d["close"]
+    return {"ticker": t, "name": names.get(t, ""), "indexes": tags.get(t, ""), "liquid": liquid,
+            "last_close": round(float(c.iloc[-1]), 4), "change_pct": round(float(c.iloc[-1] / c.iloc[-2] - 1) * 100, 2) if len(c) > 1 else None,
+            "avg_volume_50d": int(d["volume"].iloc[-50:].mean()),
+            "daily_bias": bias_d, "weekly_bias": bias_w, "daily_break": lvl(st_d.break_level),
+            "h4_bias": st_h4.bias() if st_h4 is not None else None, "h4_break": lvl(st_h4.break_level) if st_h4 is not None else None}
+
+
+rows, charts, everyone = [], [], []
 for t in kept:
     d = daily[t]
     wk = to_weekly(d)
     bias_w = analyse(wk).bias()
     legs_d = find_legs(d)
-    bias_d = analyse(d, legs_d).bias()
+    st_d = analyse(d, legs_d)
+    bias_d = st_d.bias()
     frames = [("1Day", d, legs_d)]
     if t in h4 and len(h4[t]) > 30:
         frames.append(("4Hour", h4[t], find_legs(h4[t])))
+    st_h4 = None
     for tf, df, legs in frames:
-        stt = analyse(df, legs)
+        stt = st_d if tf == "1Day" else analyse(df, legs)
+        if tf == "4Hour":
+            st_h4 = stt
         s = find_setup(df, tf, legs, state=stt)
         if not s:
             continue
@@ -114,6 +135,16 @@ for t in kept:
         r["score"] = score(r)
         rows.append(r)
         charts.append((t, tf, df, legs, s, stt))
+    everyone.append(stock_row(t, d, bias_d, bias_w, st_d, st_h4))
+
+# Stocks the volume filter dropped still get a daily and weekly trend, so they can be searched.
+for t, why_, _, _ in dropped:
+    d = daily.get(t)
+    if d is None or len(d) < 60:
+        continue
+    st_d = analyse(d)
+    everyone.append(stock_row(t, d, st_d.bias(), analyse(to_weekly(d)).bias(), st_d, liquid=False))
+pd.DataFrame(everyone).sort_values("ticker").to_csv(out / "all_stocks.csv", index=False)
 
 cols = ["ticker", "timeframe", "side", "status", "breakout_at", "level", "stop_swing", "confirm_at",
         "confirm_swing", "break_level_now", "rel_volume", "volume", "break_atr", "structure_atr", "score", "last_close", "daily_bias", "weekly_bias", "indexes"]

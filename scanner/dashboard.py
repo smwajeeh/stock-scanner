@@ -46,7 +46,7 @@ def chart_data(df: pd.DataFrame, s, st, bars: int) -> dict:
     }
 
 
-def render(picks: pd.DataFrame, cards: dict, charts: dict, changelog: pd.DataFrame, summary: dict, out: Path) -> Path:
+def render(picks: pd.DataFrame, cards: dict, charts: dict, changelog: pd.DataFrame, summary: dict, out: Path, stocks: dict | None = None) -> Path:
     rows = []
     for _, p in picks.iterrows():
         r = {k: (None if pd.isna(v) else v) for k, v in p.to_dict().items()}
@@ -54,7 +54,7 @@ def render(picks: pd.DataFrame, cards: dict, charts: dict, changelog: pd.DataFra
         r["chart"] = charts.get((p["ticker"], p["timeframe"]))
         rows.append(r)
     log = changelog.fillna("").sort_values("date", ascending=False, kind="stable").to_dict("records") if changelog is not None else []
-    data = {"summary": summary, "picks": rows, "changelog": log}
+    data = {"summary": summary, "picks": rows, "changelog": log, "stocks": stocks}
     blob = json.dumps(data, default=str).replace("</", "<\\/")
     page = (Path(__file__).with_name("dashboard_template.html").read_text()
             .replace("__CHART_LIB__", CHART_LIB).replace("__DATA__", blob))

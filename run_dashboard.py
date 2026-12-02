@@ -38,7 +38,25 @@ def build(out: Path = Path("out"), data: Path = Path("data"), daily: dict | None
     changelog = pd.read_csv(cl, dtype=str) if cl.exists() else None
     sj = out / "stage3" / "summary.json"
     summary = json.loads(sj.read_text()) if sj.exists() else {}
-    return render(picks, cards, charts, changelog, summary, out)
+    return render(picks, cards, charts, changelog, summary, out, stocks=all_stocks(out))
+
+
+def all_stocks(out: Path) -> dict | None:
+    """Every scanned stock with its trends and any setup, packed as columns + rows to keep the page small."""
+    f = out / "stage3" / "all_stocks.csv"
+    if not f.exists():
+        return None
+    df = pd.read_csv(f, dtype={"ticker": str})
+    sf = out / "stage3" / "setups.csv"
+    if sf.exists():
+        su = pd.read_csv(sf)
+        su = su.assign(setup=su["timeframe"].map({"1Day": "D", "4Hour": "4H"}) + ":" + su["side"] + ":" + su["status"] + ":" + su["score"].round().astype(int).astype(str))
+        df = df.merge(su.groupby("ticker")["setup"].agg("|".join).reset_index(), on="ticker", how="left")
+    cols = ["ticker", "name", "indexes", "liquid", "last_close", "change_pct", "avg_volume_50d", "daily_bias", "weekly_bias",
+            "daily_break", "h4_bias", "h4_break", "setup"]
+    df = df.reindex(columns=cols)
+    df = df.astype(object).where(pd.notna(df), None)
+    return {"cols": cols, "rows": df.values.tolist()}
 
 
 if __name__ == "__main__":
