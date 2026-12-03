@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "funds": [
     {
       "etf": "SPY",
-      "holdings": 503,
+      "holdings": 502,
       "source": "downloaded"
     },
     {
@@ -13,7 +13,7 @@
     },
     {
       "etf": "IWM",
-      "holdings": 1953,
+      "holdings": 1949,
       "source": "downloaded"
     },
     {
@@ -23,45 +23,69 @@
     }
   ],
   "result": "ok",
-  "unique_tickers": 2462,
+  "unique_tickers": 2457,
   "per_index": {
-    "SPY": 500,
+    "SPY": 499,
     "QQQ": 100,
-    "IWM": 1947,
+    "IWM": 1943,
     "DIA": 30
   },
   "changes_today": [
     {
-      "date": "2026-12-02",
+      "date": "2026-12-03",
       "type": "added",
-      "ticker": "SN",
-      "old_ticker": "",
-      "etfs": "SPY",
-      "detail": "SHARKNINJA INC joined SPY"
-    },
-    {
-      "date": "2026-12-02",
-      "type": "removed",
-      "ticker": "AES",
-      "old_ticker": "",
-      "etfs": "SPY",
-      "detail": "AES CORP left SPY"
-    },
-    {
-      "date": "2026-12-02",
-      "type": "removed",
-      "ticker": "BOW",
+      "ticker": "TEM",
       "old_ticker": "",
       "etfs": "IWM",
-      "detail": "BOWHEAD SPECIALTY HOLDINGS left IWM"
+      "detail": "TEMPUS AI CLASS A joined IWM"
     },
     {
-      "date": "2026-12-02",
+      "date": "2026-12-03",
       "type": "removed",
-      "ticker": "DV",
+      "ticker": "DSGR",
       "old_ticker": "",
       "etfs": "IWM",
-      "detail": "DOUBLEVERIFY HOLDINGS left IWM"
+      "detail": "DISTRIBUTION SOLUTIONS GROUP left IWM"
+    },
+    {
+      "date": "2026-12-03",
+      "type": "removed",
+      "ticker": "HZO",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "MARINEMAX INC left IWM"
+    },
+    {
+      "date": "2026-12-03",
+      "type": "removed",
+      "ticker": "INR",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "INFINITY NATURAL RESOURCES INC CLA left IWM"
+    },
+    {
+      "date": "2026-12-03",
+      "type": "removed",
+      "ticker": "PSNL",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "PERSONALIS left IWM"
+    },
+    {
+      "date": "2026-12-03",
+      "type": "removed",
+      "ticker": "TECH",
+      "old_ticker": "",
+      "etfs": "SPY",
+      "detail": "BIO TECHNE CORP left SPY"
+    },
+    {
+      "date": "2026-12-03",
+      "type": "removed",
+      "ticker": "VAL",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "VALARIS LTD left IWM"
     }
   ]
 }
