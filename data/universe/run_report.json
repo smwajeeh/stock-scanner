@@ -13,7 +13,7 @@
     },
     {
       "etf": "IWM",
-      "holdings": 1949,
+      "holdings": 1951,
       "source": "downloaded"
     },
     {
@@ -23,12 +23,45 @@
     }
   ],
   "result": "ok",
-  "unique_tickers": 2457,
+  "unique_tickers": 2459,
   "per_index": {
     "SPY": 499,
     "QQQ": 100,
-    "IWM": 1943,
+    "IWM": 1945,
     "DIA": 30
   },
-  "changes_today": []
+  "changes_today": [
+    {
+      "date": "2026-12-03",
+      "type": "added",
+      "ticker": "DSGR",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "DISTRIBUTION SOLUTIONS GROUP joined IWM"
+    },
+    {
+      "date": "2026-12-03",
+      "type": "added",
+      "ticker": "INR",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "INFINITY NATURAL RESOURCES INC CLA joined IWM"
+    },
+    {
+      "date": "2026-12-03",
+      "type": "added",
+      "ticker": "PSNL",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "PERSONALIS joined IWM"
+    },
+    {
+      "date": "2026-12-03",
+      "type": "removed",
+      "ticker": "TEM",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "TEMPUS AI CLASS A left IWM"
+    }
+  ]
 }
