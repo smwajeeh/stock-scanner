@@ -39,11 +39,14 @@ jobs:
       - name: Scan, rank, fundamentals and dashboard
         run: python run_scan.py --charts 0
       - name: Save today's stock list and change log
+        # If code was merged while the scan ran, catch up first; never let this step block the website update.
+        continue-on-error: true
         run: |
           git config user.name "scanner-bot"
           git config user.email "scanner-bot@users.noreply.github.com"
           git add data/universe
           git commit -m "Daily stock list $(date -u +%F)" || echo "no changes"
+          git pull --rebase origin main
           git push
       - name: Prepare web page
         run: |
