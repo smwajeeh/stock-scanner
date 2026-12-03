@@ -49,6 +49,8 @@ jobs:
         run: |
           mkdir -p site
           { echo '<!doctype html><html lang="en">'; cat out/dashboard.html; } > site/index.html
+          # one small chart file per stock, loaded when that stock is clicked
+          if [ -d out/charts ]; then cp -r out/charts site/charts; fi
           touch site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
