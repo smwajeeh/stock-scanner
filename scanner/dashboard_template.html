@@ -124,6 +124,18 @@ button,input,select{font:inherit;color:inherit}
 .tool i{width:10px;height:2px;border-radius:1px;display:inline-block}
 .chartwrap{position:relative;padding:8px 6px 6px;flex:1 1 auto;display:flex;flex-direction:column}
 #chart{flex:1 1 auto;height:auto;min-height:420px}
+.chartmsg{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:13px;z-index:2;pointer-events:none}
+.credit{display:flex;justify-content:flex-end;padding:2px 12px 6px;font-size:10.5px;color:var(--faint)}
+.credit a{color:var(--faint)} .credit a:hover{color:var(--mute)}
+.tvwrap{flex:1 1 auto;display:flex;flex-direction:column;padding:8px 6px 6px;min-height:0}
+#tvbox{flex:1 1 auto;min-height:520px;border-radius:8px;overflow:hidden}
+#tvbox .tradingview-widget-container{height:100%;width:100%;display:flex;flex-direction:column}
+#tvbox .tradingview-widget-container__widget{flex:1 1 auto;min-height:480px}
+#tvbox .tradingview-widget-copyright{font-size:10.5px;padding:4px 6px;text-align:right}
+#tvbox .tradingview-widget-copyright a{color:var(--faint)}
+.tvnote{padding:10px 16px 14px;border-top:1px solid var(--line);color:var(--mute);font-size:12.5px;line-height:1.55;display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.tvnote .btnlink{padding:6px 12px;font-size:12px}
+.seg button:disabled{opacity:.35;cursor:not-allowed}
 .readout{position:absolute;left:16px;top:14px;z-index:3;font:500 11.5px var(--num);color:var(--mute);pointer-events:none;display:flex;gap:10px;flex-wrap:wrap;background:color-mix(in srgb,var(--s1) 80%,transparent);border-radius:6px;padding:2px 6px}
 .readout b{color:var(--ink);font-weight:600}
 .story{padding:12px 16px 16px;border-top:1px solid var(--line);color:var(--ink);font-size:13.5px;line-height:1.6}
@@ -234,6 +246,8 @@ button,input,select{font:inherit;color:inherit}
   .mbar{display:flex;justify-content:space-between;align-items:center;position:sticky;top:calc(-10px - env(safe-area-inset-top,0px));background:var(--bg);z-index:5;padding-block:6px;margin-top:-6px}
   .dt h2{font-size:24px}
   #chart{min-height:340px}
+  #tvbox{min-height:440px}
+  #tvbox .tradingview-widget-container__widget{min-height:400px}
   .detail{min-height:0}
   .tools{margin-left:0;width:100%}
   .dhead{flex-direction:column;gap:6px}
@@ -417,9 +431,60 @@ function renderList() {
 $("#list").addEventListener("click", e => { const b = e.target.closest(".card"); if (!b) return; b.dataset.sid ? selectStock(b.dataset.sid, true) : select(b.dataset.id, true); });
 
 // detail
-let chart = null, series = null, vol = null, lines = [], tab = "chart";
+// `cur` is what the chart shows: { chart: {candles, marks, ...}, timeframe, side }. A pick works as-is.
+let chart = null, series = null, vol = null, lines = [], tab = "chart", cur = null;
 const ov = { swings: true, levels: true, breakout: true, volume: true };
-let range = "all";
+let range = "all", stockTf = "1Day";
+const TFN = { "1Day": "Daily", "4Hour": "4-hour", "1Week": "Weekly" };
+const PER_MONTH = { "1Day": 21, "4Hour": 42, "1Week": 4.35 };
+const RANGES = tf => tf === "1Week" ? [["6", "6M"], ["12", "1Y"], ["all", "All"]] : [["1", "1M"], ["3", "3M"], ["all", "All"]];
+const killChart = () => { if (chart) chart.remove(); chart = null; series = null; vol = null; lines = []; };
+
+function toolsHTML(tf, extra = "") {
+  const rs = RANGES(tf); if (!rs.some(r => r[0] === range)) range = "all";
+  return `<div class="tools" id="tools" ${tab !== "chart" ? "hidden" : ""}>${extra}
+    <div class="seg" id="rng" aria-label="Zoom">${rs.map(([v, l]) => `<button data-v="${v}" aria-pressed="${range === v}">${l}</button>`).join("")}</div>
+    <button class="tool" data-o="swings" aria-pressed="${ov.swings}"><i style="background:${V("--up")}"></i>Swings</button>
+    <button class="tool" data-o="levels" aria-pressed="${ov.levels}"><i style="background:${V("--gold")}"></i>Levels</button>
+    <button class="tool" data-o="breakout" aria-pressed="${ov.breakout}">&#9650; Breakout</button>
+    <button class="tool" data-o="volume" aria-pressed="${ov.volume}">Volume</button>
+  </div>`;
+}
+const CREDIT = `<div class="credit">Charts by&nbsp;<a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a></div>`;
+const tvPane = t => `<div class="tbody" id="tab-tv" ${tab !== "tv" ? "hidden" : ""}><div class="tvwrap"><div id="tvbox"></div></div>
+  <div class="tvnote"><span>The live TradingView chart, with all of TradingView's tools and indicators. Our swing and break lines are on the Chart tab.</span>
+  <a class="btnlink" href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(t)}" target="_blank" rel="noopener">Open full screen on TradingView &#8599;</a></div></div>`;
+
+// The real TradingView chart (their free embed). Loaded only when its tab is opened, so clicks stay fast.
+const TVI = { "1Day": "D", "4Hour": "240", "1Week": "W" };
+function mountTV(t, tf) {
+  const el = $("#tvbox"); if (!el || el.dataset.k === t + tf) return;
+  el.dataset.k = t + tf;
+  el.innerHTML = `<div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><div class="tradingview-widget-copyright"><a href="https://www.tradingview.com/symbols/${encodeURIComponent(t)}/" rel="noopener nofollow" target="_blank">${esc(t)} chart by TradingView</a></div></div>`;
+  const sc = document.createElement("script");
+  sc.src = "https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js"; sc.async = true; sc.type = "text/javascript";
+  sc.textContent = JSON.stringify({ autosize: true, symbol: t, interval: TVI[tf] || "D", timezone: "America/New_York", theme: "dark", style: "1", locale: "en",
+    backgroundColor: V("--s1"), gridColor: V("--s2"), allow_symbol_change: true, hide_volume: false, calendar: false, support_host: "https://www.tradingview.com" });
+  el.firstChild.appendChild(sc);
+}
+
+// Tabs, zoom and overlay buttons, shared by picks and other stocks.
+function wireDetail(tabs, onTab) {
+  document.querySelectorAll(".tab[data-t]").forEach(b => b.onclick = () => { tab = b.dataset.t; document.querySelectorAll(".tab[data-t]").forEach(x => x.setAttribute("aria-selected", String(x === b)));
+    tabs.forEach(t => $("#tab-" + t).hidden = t !== tab); $("#tools").hidden = tab !== "chart"; onTab(); });
+  $("#rng").onclick = e => { const b = e.target.closest("button"); if (!b) return; range = b.dataset.v; $("#rng").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); applyRange(cur); };
+  document.querySelectorAll(".tool[data-o]").forEach(b => b.onclick = () => { ov[b.dataset.o] = !ov[b.dataset.o]; b.setAttribute("aria-pressed", String(ov[b.dataset.o])); applyOverlays(cur); });
+}
+
+// Every other stock's chart lives in its own small file, fetched on click (and on hover, so it is usually ready first).
+const CH = new Map();
+const chartFile = t => "charts/" + t.replace(/[^A-Za-z0-9]/g, "-") + ".json";
+function loadStock(t) {
+  if (!CH.has(t)) CH.set(t, fetch(chartFile(t)).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(e => { CH.delete(t); throw e; }));
+  return CH.get(t);
+}
+const warm = e => { const b = e.target.closest && e.target.closest(".card[data-sid]"); if (b) loadStock(b.dataset.sid).catch(() => {}); };
+$("#list").addEventListener("pointerover", warm); $("#list").addEventListener("focusin", warm);
 
 function select(id, open) {
   const p = D.picks.find(x => x.id === id); if (!p) return;
@@ -437,6 +502,7 @@ function fact(label, val, sub, cls = "", meter) {
 }
 
 function renderDetail(p) {
+  if (!["chart", "tv", "fund", "why"].includes(tab)) tab = "chart";
   const list = visible(), at = list.findIndex(x => x.id === p.id);
   const long = p.side === "long";
   $("#detail").innerHTML = `
@@ -457,32 +523,25 @@ function renderDetail(p) {
     <div class="panel">
       <div class="tabs" role="tablist">
         <button class="tab" role="tab" data-t="chart" aria-selected="${tab === "chart"}">Chart</button>
+        <button class="tab" role="tab" data-t="tv" aria-selected="${tab === "tv"}">TradingView</button>
         <button class="tab" role="tab" data-t="fund" aria-selected="${tab === "fund"}">Fundamentals</button>
         <button class="tab" role="tab" data-t="why" aria-selected="${tab === "why"}">Why it's picked</button>
-        <div class="tools" id="tools" ${tab !== "chart" ? "hidden" : ""}>
-          <div class="seg" id="rng" aria-label="Zoom"><button data-v="1m" aria-pressed="${range === "1m"}">1M</button><button data-v="3m" aria-pressed="${range === "3m"}">3M</button><button data-v="all" aria-pressed="${range === "all"}">All</button></div>
-          <button class="tool" data-o="swings" aria-pressed="${ov.swings}"><i style="background:${V("--up")}"></i>Swings</button>
-          <button class="tool" data-o="levels" aria-pressed="${ov.levels}"><i style="background:${V("--gold")}"></i>Levels</button>
-          <button class="tool" data-o="breakout" aria-pressed="${ov.breakout}">&#9650; Breakout</button>
-          <button class="tool" data-o="volume" aria-pressed="${ov.volume}">Volume</button>
-        </div>
+        ${toolsHTML(p.timeframe)}
       </div>
       <div class="tbody" id="tab-chart" ${tab !== "chart" ? "hidden" : ""}>
-        <div class="chartwrap"><div class="readout" id="ro"></div><div id="chart"></div></div>
+        <div class="chartwrap"><div class="readout" id="ro"></div><div id="chart"></div></div>${CREDIT}
         <div class="story"><p>${story(p)}</p></div>
       </div>
+      ${tvPane(p.ticker)}
       <div class="tbody" id="tab-fund" ${tab !== "fund" ? "hidden" : ""}><div class="fund">${fundHTML(p.card || {}, p)}</div></div>
       <div class="tbody" id="tab-why" ${tab !== "why" ? "hidden" : ""}>${why(p)}</div>
     </div>`;
   $("#bk").onclick = closeDetail;
   $("#pv").onclick = () => at > 0 && select(list[at - 1].id, true);
   $("#nx").onclick = () => at < list.length - 1 && select(list[at + 1].id, true);
-  document.querySelectorAll(".tab").forEach(b => b.onclick = () => { tab = b.dataset.t; document.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-selected", String(x === b)));
-    ["chart","fund","why"].forEach(t => $("#tab-" + t).hidden = t !== tab); $("#tools").hidden = tab !== "chart"; if (tab === "chart" && !chart) drawChart(p); });
-  $("#rng").onclick = e => { const b = e.target.closest("button"); if (!b) return; range = b.dataset.v; $("#rng").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); applyRange(p); };
-  document.querySelectorAll(".tool[data-o]").forEach(b => b.onclick = () => { ov[b.dataset.o] = !ov[b.dataset.o]; b.setAttribute("aria-pressed", String(ov[b.dataset.o])); applyOverlays(p); });
-  if (chart) { chart.remove(); chart = null; }
-  if (tab === "chart") drawChart(p);
+  const show = () => { if (tab === "chart" && !chart) drawChart(p); if (tab === "tv") mountTV(p.ticker, p.timeframe); };
+  wireDetail(["chart", "tv", "fund", "why"], show);
+  killChart(); cur = p; show();
 }
 
 function selectStock(t, open) {
@@ -490,12 +549,15 @@ function selectStock(t, open) {
   st.sel = "S-" + t;
   document.querySelectorAll(".card").forEach(c => c.setAttribute("aria-selected", String(c.dataset.sid === t)));
   if (location.hash !== "#S-" + t) history.replaceState(null, "", "#S-" + t);
-  if (chart) { chart.remove(); chart = null; series = null; vol = null; lines = []; }
+  killChart(); cur = null;
+  if (!["chart", "tv", "over"].includes(tab)) tab = "chart";
   const tv = `https://www.tradingview.com/chart/?symbol=${encodeURIComponent(t)}`;
   const reasons = [];
   if (x.low) reasons.push(`It trades about ${money(x.avg_volume_50d).slice(1)} shares a day, below the 300K a day volume filter, so it is not scanned for setups.`);
   x.setups.forEach(z => reasons.push(`It has a ${z.status.toLowerCase()} ${z.side} trend change on the ${TF(z.tf).toLowerCase()} chart, scoring ${z.score} of 100. ${z.score < 60 ? "Picks need at least 60 points." : "Other setups scored higher today, and only the top 10 make the list."}`));
   if (!x.low && !x.setups.length) reasons.push("Neither its daily nor its 4-hour chart has a fresh trend change right now.");
+  if (stockTf === "4Hour" && x.h4_bias == null) stockTf = "1Day";
+  const tfBtns = `<div class="seg" id="stf" aria-label="Timeframe">${["1Day", "4Hour", "1Week"].map(k => `<button data-v="${k}" aria-pressed="${stockTf === k}" ${k === "4Hour" && x.h4_bias == null ? "disabled title=\"Not scanned on the 4-hour chart (low volume)\"" : ""}>${TFN[k]}</button>`).join("")}</div>`;
   $("#detail").innerHTML = `
     <div class="mbar"><button class="ghost back" id="bk">&#8592; Picks</button></div>
     <div class="dhead">
@@ -511,17 +573,64 @@ function selectStock(t, open) {
       ${fact("4-hour breaks at", x.h4_break != null ? "$" + px(x.h4_break) : "n/a", x.h4_break != null ? "on a close" : "not scanned").replace('<b class="">', '<b style="color:var(--blue)">')}
       ${fact("Avg volume", money(x.avg_volume_50d).slice(1), "shares a day, 50 days")}
     </div>
-    <div class="panel"><div class="tabs"><span class="tab" aria-selected="true">Overview</span></div>
-      <div class="tbody"><div class="nopick">
+    <div class="panel">
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" data-t="chart" aria-selected="${tab === "chart"}">Chart</button>
+        <button class="tab" role="tab" data-t="tv" aria-selected="${tab === "tv"}">TradingView</button>
+        <button class="tab" role="tab" data-t="over" aria-selected="${tab === "over"}">Why it's not a pick</button>
+        ${toolsHTML(stockTf, tfBtns)}
+      </div>
+      <div class="tbody" id="tab-chart" ${tab !== "chart" ? "hidden" : ""}>
+        <div class="chartwrap"><div class="readout" id="ro"></div><div class="chartmsg" id="cmsg">Loading chart&hellip;</div><div id="chart"></div></div>${CREDIT}
+        <div class="story"><p id="sstory">&nbsp;</p></div>
+      </div>
+      ${tvPane(t)}
+      <div class="tbody" id="tab-over" ${tab !== "over" ? "hidden" : ""}><div class="nopick">
         <div class="wcard"><h3>Why it isn't on today's list</h3><ul>${reasons.map(r => `<li>${esc(r)}</li>`).join("")}</ul></div>
         <div class="wcard"><h3>What the trends mean</h3><ul>
           <li>Bullish means higher highs and higher lows. Bearish means lower highs and lower lows.</li>
           <li>A trend only changes when a candle closes past its "breaks at" price. A wick through it does not count.</li>
-          <li>Charts and fundamentals are kept for the top picks only, to keep this page fast.</li></ul>
+          <li>Fundamentals are kept for the top picks only, to keep this page fast.</li></ul>
           <a class="btnlink" href="${tv}" target="_blank" rel="noopener">Open ${esc(t)} chart on TradingView &#8599;</a></div>
-      </div></div></div>`;
+      </div></div>
+    </div>`;
   $("#bk").onclick = closeDetail;
+  const key = "S-" + t;
+  const showStock = () => {
+    if (tab === "tv") mountTV(t, stockTf);
+    if (tab !== "chart" || chart) return;
+    loadStock(t).then(data => {
+      if (st.sel !== key || tab !== "chart" || chart) return;
+      document.querySelectorAll("#stf button").forEach(b => { if (!data[b.dataset.v]) { b.disabled = true; b.title = "No chart for this timeframe"; } });
+      if (!data[stockTf]) stockTf = "1Day";
+      const v = data[stockTf]; if (!v) throw new Error("no data");
+      $("#cmsg").hidden = true;
+      document.querySelectorAll("#stf button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === stockTf)));
+      cur = { chart: v, timeframe: stockTf, side: v.side };
+      drawChart(cur);
+      $("#sstory").innerHTML = stockStory(t, v, stockTf);
+    }).catch(() => { if (st.sel === key) $("#cmsg").textContent = "This chart is not available yet. It appears after the next nightly scan."; });
+  };
+  wireDetail(["chart", "tv", "over"], showStock);
+  $("#stf").onclick = e => { const b = e.target.closest("button"); if (!b || b.disabled || b.dataset.v === stockTf) return; stockTf = b.dataset.v;
+    $("#rng").outerHTML = toolsHTML(stockTf).match(/<div class="seg" id="rng"[\s\S]*?<\/div>/)[0];
+    $("#rng").onclick = ev => { const r = ev.target.closest("button"); if (!r) return; range = r.dataset.v; $("#rng").querySelectorAll("button").forEach(y => y.setAttribute("aria-pressed", String(y === r))); applyRange(cur); };
+    document.querySelectorAll("#stf button").forEach(y => y.setAttribute("aria-pressed", String(y === b)));
+    killChart(); $("#tvbox").dataset.k = ""; $("#cmsg").hidden = false; $("#cmsg").textContent = "Loading chart…"; showStock(); };
+  showStock();
   if (open) document.body.classList.add("open");
+}
+
+function stockStory(t, v, tf) {
+  const name = TFN[tf].toLowerCase(), bn = v.marks.find(m => m.kind === "break_now");
+  if (!v.trend || !bn) return `${esc(t)}'s ${name} chart has no clear trend yet.`;
+  const up = v.trend === "up";
+  let s = `The ${name} trend is <b class="${up ? "up" : "down"}">${up ? "bullish" : "bearish"}</b>. It changes only if a candle closes ${up ? "below" : "above"} <b class="bn">$${px(bn.price)}</b>`;
+  const last = v.candles.length ? v.candles[v.candles.length - 1][4] : null;
+  if (last) s += `, ${(Math.abs(last - bn.price) / last * 100).toFixed(1)}% from the last close of $${px(last)}`;
+  s += ".";
+  if (v.side) s += ` There is a ${String(v.status || "").toLowerCase()} ${v.side} trend change on this chart.`;
+  return s;
 }
 
 function story(p) {
@@ -560,11 +669,12 @@ function why(p) {
 function drawChart(p) {
   const ch = p.chart, el = $("#chart");
   if (!ch || !window.LightweightCharts) { el.innerHTML = `<div class="empty" style="margin:20px">The chart could not load. Check the internet connection and reload.</div>`; return; }
+  killChart();
   chart = LightweightCharts.createChart(el, { autoSize: true,
     layout: { background: { color: V("--s1") }, textColor: V("--mute"), fontFamily: V("--num"), fontSize: 11 },
     grid: { vertLines: { color: V("--s2") }, horzLines: { color: V("--s2") } },
     rightPriceScale: { borderVisible: false, scaleMargins: { top: .08, bottom: .18 } },
-    timeScale: { borderVisible: false, timeVisible: p.timeframe !== "1Day", secondsVisible: false, rightOffset: 4 },
+    timeScale: { borderVisible: false, timeVisible: p.timeframe === "4Hour", secondsVisible: false, rightOffset: 4 },
     crosshair: { mode: 0, vertLine: { color: V("--faint"), labelBackgroundColor: V("--s3") }, horzLine: { color: V("--faint"), labelBackgroundColor: V("--s3") } },
     handleScale: { axisPressedMouseMove: true }, kineticScroll: { touch: true, mouse: false } });
   series = chart.addCandlestickSeries({ upColor: V("--up"), downColor: V("--down"), borderVisible: false, wickUpColor: V("--up"), wickDownColor: V("--down"), priceLineVisible: false });
@@ -575,7 +685,7 @@ function drawChart(p) {
   applyOverlays(p); applyRange(p);
   const ro = $("#ro"), last = ch.candles[ch.candles.length - 1];
   const show = k => { if (!k) return; const [t, o, h, l, c, v] = k, prev = ch.candles[ch.candles.findIndex(x => x[0] === t) - 1];
-    const d = new Date(t * 1000), ds = p.timeframe === "1Day" ? d.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }) : d.toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+    const d = new Date(t * 1000), ds = p.timeframe !== "4Hour" ? d.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }) : d.toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
     const chg = prev ? (c / prev[4] - 1) * 100 : 0;
     ro.innerHTML = `<span>${ds}</span><span>O <b>${px(o)}</b></span><span>H <b>${px(h)}</b></span><span>L <b>${px(l)}</b></span><span>C <b class="${chg >= 0 ? "up" : "down"}">${px(c)}</b></span><span class="${chg >= 0 ? "up" : "down"}">${pct(chg)}</span><span>Vol <b>${money(v).slice(1)}</b></span>`; };
   show(last);
@@ -584,7 +694,7 @@ function drawChart(p) {
 }
 
 function applyOverlays(p) {
-  if (!series) return;
+  if (!series || !p) return;
   lines.forEach(l => series.removePriceLine(l)); lines = [];
   const style = { swing_high: [V("--up"), 0, "Swing high", "swings"], swing_low: [V("--down"), 0, "Swing low", "swings"], level: [V("--gold"), 2, "Broke", "levels"], break_now: [V("--blue"), 2, "Trend breaks", "levels"] };
   const mk = [];
@@ -592,7 +702,7 @@ function applyOverlays(p) {
     const s = style[m.kind];
     if (s && ov[s[3]]) lines.push(series.createPriceLine({ price: m.price, color: s[0], lineWidth: m.kind.startsWith("swing") ? 1 : 2, lineStyle: s[1], axisLabelVisible: true, title: matchMedia("(min-width:700px)").matches ? s[2] : "" }));
     if (m.t == null) continue;
-    const L = p.side === "long";
+    const L = p.side ? p.side === "long" : p.chart.trend === "up";
     if (m.kind === "breakout" && ov.breakout) mk.push({ time: m.t, position: L ? "belowBar" : "aboveBar", color: V("--gold"), shape: L ? "arrowUp" : "arrowDown", text: "Breakout" });
     if (m.kind === "confirm" && ov.breakout) mk.push({ time: m.t, position: L ? "belowBar" : "aboveBar", color: V("--ink"), shape: "circle", text: L ? "Higher low" : "Lower high" });
     if (m.kind === "swing_high" && ov.swings) mk.push({ time: m.t, position: "aboveBar", color: V("--up"), shape: "arrowDown", text: "SH" });
@@ -602,10 +712,10 @@ function applyOverlays(p) {
   if (vol) vol.applyOptions({ visible: ov.volume });
 }
 function applyRange(p) {
-  if (!chart) return;
-  const n = p.chart.candles.length, per = p.timeframe === "1Day" ? 21 : 42;
+  if (!chart || !p) return;
+  const n = p.chart.candles.length, per = PER_MONTH[p.timeframe] || 21;
   if (range === "all") chart.timeScale().fitContent();
-  else chart.timeScale().setVisibleLogicalRange({ from: n - per * (range === "1m" ? 1 : 3), to: n + 3 });
+  else chart.timeScale().setVisibleLogicalRange({ from: n - per * (+range || 1), to: n + 3 });
 }
 
 function fundHTML(c) {

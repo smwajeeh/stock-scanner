@@ -14,6 +14,7 @@ from pathlib import Path
 import pandas as pd
 
 from scanner.charts import draw
+from scanner.dashboard import write_stock_chart
 from scanner.prices import get_4h_bars, get_bars
 from scanner.structure import find_legs, to_weekly
 from scanner.trend import analyse, find_setup
@@ -32,6 +33,7 @@ ap.add_argument("--data", default="data")
 ap.add_argument("--out", default="out/stage3")
 ap.add_argument("--no-4h", action="store_true")
 ap.add_argument("--charts", type=int, default=40, help="draw at most this many charts")
+ap.add_argument("--no-stock-charts", action="store_true", help="skip the per-stock chart files the dashboard opens on click")
 a = ap.parse_args()
 out = Path(a.out)
 out.mkdir(parents=True, exist_ok=True)
@@ -106,11 +108,25 @@ def stock_row(t, d, bias_d, bias_w, st_d, st_h4=None, liquid=True):
             "h4_bias": st_h4.bias() if st_h4 is not None else None, "h4_break": lvl(st_h4.break_level) if st_h4 is not None else None}
 
 
+# One small chart file per stock (candles + trend lines), opened by the dashboard on click.
+stock_dir = out.parent / "charts"
+if not a.no_stock_charts:
+    for old in stock_dir.glob("*.json"):
+        old.unlink()
+
+
+def save_stock_chart(t, frames):
+    if not a.no_stock_charts:
+        write_stock_chart(stock_dir, t, frames)
+
+
 rows, charts, everyone = [], [], []
 for t in kept:
     d = daily[t]
     wk = to_weekly(d)
-    bias_w = analyse(wk).bias()
+    st_w = analyse(wk)
+    bias_w = st_w.bias()
+    chart_frames = {"1Week": (wk, find_setup(wk, "1Week", state=st_w), st_w)}
     legs_d = find_legs(d)
     st_d = analyse(d, legs_d)
     bias_d = st_d.bias()
@@ -123,6 +139,7 @@ for t in kept:
         if tf == "4Hour":
             st_h4 = stt
         s = find_setup(df, tf, legs, state=stt)
+        chart_frames[tf] = (df, s, stt)
         if not s:
             continue
         r = {"ticker": t, "timeframe": tf, **s.dated(df.index), "last_close": round(float(d["close"].iloc[-1]), 2),
@@ -136,6 +153,7 @@ for t in kept:
         rows.append(r)
         charts.append((t, tf, df, legs, s, stt))
     everyone.append(stock_row(t, d, bias_d, bias_w, st_d, st_h4))
+    save_stock_chart(t, {k: chart_frames[k] for k in ("1Day", "4Hour", "1Week") if k in chart_frames})
 
 # Stocks the volume filter dropped still get a daily and weekly trend, so they can be searched.
 for t, why_, _, _ in dropped:
@@ -143,7 +161,10 @@ for t, why_, _, _ in dropped:
     if d is None or len(d) < 60:
         continue
     st_d = analyse(d)
-    everyone.append(stock_row(t, d, st_d.bias(), analyse(to_weekly(d)).bias(), st_d, liquid=False))
+    wk = to_weekly(d)
+    st_w = analyse(wk)
+    everyone.append(stock_row(t, d, st_d.bias(), st_w.bias(), st_d, liquid=False))
+    save_stock_chart(t, {"1Day": (d, find_setup(d, "1Day", state=st_d), st_d), "1Week": (wk, find_setup(wk, "1Week", state=st_w), st_w)})
 pd.DataFrame(everyone).sort_values("ticker").to_csv(out / "all_stocks.csv", index=False)
 
 cols = ["ticker", "timeframe", "side", "status", "breakout_at", "level", "stop_swing", "confirm_at",
