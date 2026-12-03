@@ -146,9 +146,10 @@ button,input,select{font:inherit;color:inherit}
 .credit{display:flex;justify-content:flex-end;padding:2px 12px 6px;font-size:10.5px;color:var(--faint)}
 .credit a{color:var(--faint)} .credit a:hover{color:var(--mute)}
 .tvwrap{flex:1 1 auto;display:flex;flex-direction:column;padding:8px 6px 6px;min-height:0}
-#tvbox{flex:1 1 auto;min-height:520px;border-radius:8px;overflow:hidden}
-#tvbox .tradingview-widget-container{height:100%;width:100%;display:flex;flex-direction:column}
-#tvbox .tradingview-widget-container__widget{flex:1 1 auto;min-height:480px}
+#tvbox{flex:1 1 auto;display:flex;flex-direction:column;height:clamp(520px,calc(100vh - 330px),1000px);border-radius:8px;overflow:hidden}
+#tvbox .tradingview-widget-container{flex:1 1 auto;height:100%!important;width:100%!important;display:flex;flex-direction:column;min-height:0}
+#tvbox .tradingview-widget-container__widget{flex:1 1 auto;height:auto!important;min-height:0}
+#tvbox iframe{display:block;width:100%!important;height:100%!important}
 #tvbox .tradingview-widget-copyright{font-size:10.5px;padding:4px 6px;text-align:right}
 #tvbox .tradingview-widget-copyright a{color:var(--faint)}
 .tvnote{padding:10px 16px 14px;border-top:1px solid var(--line);color:var(--mute);font-size:12.5px;line-height:1.55;display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
@@ -271,8 +272,7 @@ button,input,select{font:inherit;color:inherit}
   .mbar{display:flex;justify-content:space-between;align-items:center;position:sticky;top:calc(-10px - env(safe-area-inset-top,0px));background:var(--bg);z-index:5;padding-block:6px;margin-top:-6px}
   .dt h2{font-size:24px}
   #chart{min-height:340px}
-  #tvbox{min-height:440px}
-  #tvbox .tradingview-widget-container__widget{min-height:400px}
+  #tvbox{height:max(440px,72vh)}
   .detail{min-height:0}
   .tools{margin-left:0;width:100%}
   .dhead{flex-direction:column;gap:6px}
