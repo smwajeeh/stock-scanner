@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "funds": [
     {
       "etf": "SPY",
@@ -30,22 +30,5 @@
     "IWM": 1944,
     "DIA": 30
   },
-  "changes_today": [
-    {
-      "date": "2026-12-10",
-      "type": "added",
-      "ticker": "NVGS",
-      "old_ticker": "",
-      "etfs": "IWM",
-      "detail": "NAVIGATOR GAS PLC joined IWM"
-    },
-    {
-      "date": "2026-12-10",
-      "type": "removed",
-      "ticker": "SMDS",
-      "old_ticker": "",
-      "etfs": "SPY",
-      "detail": "DS SMITH PLC SPON ADR left SPY"
-    }
-  ]
+  "changes_today": []
 }
