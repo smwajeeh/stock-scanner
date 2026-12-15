@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-12",
+  "date": "2026-12-15",
   "funds": [
     {
       "etf": "SPY",
@@ -13,7 +13,7 @@
     },
     {
       "etf": "IWM",
-      "holdings": 1950,
+      "holdings": 2008,
       "source": "downloaded"
     },
     {
@@ -23,12 +23,1437 @@
     }
   ],
   "result": "ok",
-  "unique_tickers": 2459,
+  "unique_tickers": 2517,
   "per_index": {
     "SPY": 500,
     "QQQ": 100,
-    "IWM": 1944,
+    "IWM": 2002,
     "DIA": 30
   },
-  "changes_today": []
+  "changes_today": [
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "ACCV",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "ACCELEVATION HOLDINGS CORP CLASS A joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "ADRX",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "ADARX PHARMACEUTICALS joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "AEYE",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "AUDIOEYE INC joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "ALIT",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "ALIGHT INC CLASS A joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "ALM",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "ALMONTY INDUSTRIES joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "AMRO",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "AMAERO joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "AMWL",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "AMERICAN WELL CLASS A joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "ANGX",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "ANGEL STUDIOS CLASS A joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "ANNA",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "ALEANNA INC CLASS A joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "AOUT",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "AMERICAN OUTDOOR BRANDS INC joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "ASBH",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "AMERICAN SAVINGS BANK N A joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "ASPE",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "ASPEN NEUROSCIENCE INC joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "ATTO",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "ATTOVIA THERAPEUTICS INC joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "AUC",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "ATIF HOLDINGS LTD joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "BAFN",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "BAYFIRST FINL CORP joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "BBOT",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "BRIDGEBIO ONCOLOGY THERAPEUTICS IN joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "BBTX",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "BAMBUSA THERAPEUTICS joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "BDSX",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "BIODESIX INC joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "BLLN",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "BILLIONTOONE INC CLASS A joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "BLSM",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "BLOSSOMHILL THERAPEUTICS INC joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "BNC",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "BNB STANDARD CORP joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "BOOM",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "DMC GLOBAL INC joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "BRVE",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "BRAVEHEART BIO joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "BSET",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "BASSETT FURNITURE INDUSTRIES INC joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "BTGO",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "BITGO HOLDINGS INC CLASS A joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "CLAR",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "CLARUS CORP joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "CNL",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "COLLECTIVE MINING joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "COOK",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "TRAEGER joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "CSHR",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "COINSHARES PLC joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "CTY",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "CITY THERAPEUTICS joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "CUE",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "CUE BIOPHARMA joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "CYPH",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "CYPHERPUNK TECHNOLOGIES INC joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "DERM",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "JOURNEY MEDICAL CORP joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "DH",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "DEFINITIVE HEALTHCARE CORP CLASS A joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "DHX",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "DHI GROUP INC joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "DLTH",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "DULUTH HOLDINGS INC CLASS B joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "EEFT",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "EURONET WORLDWIDE joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "EML",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "EASTERN joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "EQPT",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "EQUIPMENTSHARE COM INC CLASS A joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "ETRA",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "ELECTRA THERAPEUTICS joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "EXFY",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "EXPENSIFY CLASS A joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "FAC",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "FACTORIAL ENERGY INC CLASS A joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "FATE",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "FATE THERAPEUTICS INC joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "FIRY",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "FIRY INC CLASS A joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "FISN",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "DEEP FISSION INC joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "FNWD",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "FINWARD BANCORP joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "FORR",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "FORRESTER RESEARCH INC joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "FRMI",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "FERMI INC joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "FRVO",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "FERVO ENERGY CLASS A joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "FTH",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "FAETH THERAPEUTICS INC joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "GBC",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "GEORGIA BANKING COMPANY joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "GLAS",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "GLASS HOUSE BRANDS SUBORDINATE VOT joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "GLOO",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "GLOO HOLDINGS ORS CLASS A joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "HIVE",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "HIVE DIGITAL TECHNOLOGIES LTD joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "HOFT",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "HOOKER FURNISHINGS CORP joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "HYNE",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "HOYNE BANCORP joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "IAM",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "IAMBIC THERAPEUTICS joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "IMSR",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "TERRESTRIAL ENERGY INC joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "INDP",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "INDAPTUS THERAPEUTICS INC joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "IRLA",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "IRULYA THERAPEUTICS INC joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "KDK",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "KODIAK AI INC joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "KPLT",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "KATAPULT HOLDINGS joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "KRSA",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "KORSANA BIOSCIENCES joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "LIFE",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "ETHOS TECHNOLOGIES INC CLASS A joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "LSBK",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "LAKE SHORE BANCORP INC joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "LTGO",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "LATIGO BIOTHERAPEUTICS joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "LYCA",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "LYCIA THERAPEUTICS joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "LYNX",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "LYNTRIS joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "MFP",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "MIDERA FOOD PROCESSING INC joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "MGYR",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "MAGYAR BANCORP INC joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "MOVE",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "CORVEX INC joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "MPT",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "MEDICAL PROPERTIES TRUST REIT joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "MSGR",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "MSG RANGERS CLASS A joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "MXCT",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "MAXCYTE INC joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "NEGG",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "NEWEGG COMMERCE INC joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "NNBR",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "NN INC joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "NVA",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "NOVA MINERALS CORP joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "OBX",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "OBSIDIAN THERAPEUTICS INC joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "OLN",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "OLIN CORP joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "OPHC",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "OPTIMUMBANK HOLDINGS INC joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "OPI",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "OFFICE PROPERTIES INCOME TRUST COM joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "OPRX",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "OPTIMIZERX joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "PBAM",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "PRIVATE BANCORP OF AMERICA joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "PDSB",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "PDS BIOTECHNOLOGY CORP joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "PED",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "PEDEVCO CORP joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "PEPG",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "PEPGEN joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "PGY",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "PAGAYA TECHNOLOGIES CLASS A joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "PUSA",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "POWERUS joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "PYXS",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "PYXIS ONCOLOGY INC joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "QMCO",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "QUANTUM CORPORATION joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "QNBC",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "QNB CORP joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "QSI",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "QUANTUM SI INC CLASS A joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "QTTB",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "Q32 BIO joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "QVCG",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "QVC GROUP joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "RCBC",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "RIVER CITY BANK joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "RCEL",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "AVITA MEDICAL INC joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "RRGB",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "RED ROBIN GOURMET BURGERS INC joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "SBFG",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "SB FINANCIAL GROUP INC joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "STIM",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "NEURONETICS INC joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "SWRD",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "STEWARDS INC joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "TII",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "TITAN MINING CORP joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "TMCI",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "TREACE MEDICAL CONCEPTS joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "TONX",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "TON STRATEGY joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "TOP",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "TOP FINANCIAL GROUP CLASS A joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "TRLV",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "TRULIEVE CANNABIS SUBORDINATE VOTI joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "TRXB",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "TREX BIO joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "TTRX",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "TURN THERAPEUTICS INC joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "TUSK",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "MAMMOTH ENERGY SERVICES INC joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "UROY",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "URANIUM ROYALTY CORP joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "VOGX",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "VOGENX joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "VRA",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "VERA BRADLEY INC joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "WCCB",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "WEST COAST CMNTY BANCORP joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "WHR",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "WHIRLPOOL joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "WU",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "WESTERN UNION joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "WW",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "WW INTERNATIONAL INC joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "XGN",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "EXAGEN joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "XTND",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "XTEND AI ROBOTICS INC joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "added",
+      "ticker": "YARW",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "YARROW BIOSCIENCE joined IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "ticker": "AKBA",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "AKEBIA THERAPEUTICS INC left IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "ticker": "AMTX",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "AEMETIS INC left IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "ticker": "AREC",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "AMERICAN RESOURCES CORP CLASS A left IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "ticker": "ARMP",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "ARMATA PHARMACEUTICALS left IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "ticker": "ATOM",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "ATOMERA INC left IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "ticker": "BDTX",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "BLACK DIAMOND THERAPEUTICS INC left IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "ticker": "BHR",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "BRAEMAR HOTELS RESORTS INC left IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "ticker": "BNAI",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "BRAND ENGAGEMENT NETWORK INC left IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "ticker": "BTSG",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "BRIGHTSPRING HEALTH SERVICES INC left IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "ticker": "CATX",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "PERSPECTIVE THERAPEUTICS left IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "ticker": "CDXS",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "CODEXIS left IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "ticker": "CMPX",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "COMPASS THERAPEUTICS left IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "ticker": "CRBP",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "CORBUS PHARMACEUTICALS HOLDINGS left IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "ticker": "DOUG",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "DOUGLAS ELLIMAN INC left IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "ticker": "FHTX",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "FOGHORN THERAPEUTICS left IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "ticker": "FJET",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "STARFIGHTERS SPACE INC left IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "ticker": "FROG",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "JFROG left IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "ticker": "GKOS",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "GLAUKOS left IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "ticker": "IDN",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "INTELLICHECK INC left IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "ticker": "INSE",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "INSPIRED ENTERTAINMENT INC left IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "ticker": "INSG",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "INSEEGO left IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "ticker": "INV",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "INNVENTURE INC left IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "ticker": "IVVD",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "INVIVYD left IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "ticker": "KVHI",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "KVH INDUSTRIES INC left IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "ticker": "KYMR",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "KYMERA THERAPEUTICS left IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "ticker": "LDI",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "LOANDEPOT CLASS A left IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "ticker": "LENZ",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "LENZ THERAPEUTICS left IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "ticker": "LFMD",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "LIFEMD INC left IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "ticker": "LODE",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "COMSTOCK INC left IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "ticker": "LTH",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "LIFE TIME GROUP HOLDINGS left IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "ticker": "LVWR",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "LIVEWIRE GROUP left IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "ticker": "MOG.A",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "MOOG INC CLASS A left IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "ticker": "NERV",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "MINERVA NEUROSCIENCES INC left IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "ticker": "NLOP",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "NET LEASE OFFICE PROPERTIES left IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "ticker": "OKUR",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "ONKURE THERAPEUTICS INC CLASS A left IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "ticker": "ONL",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "ORION PROPERTIES left IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "ticker": "OPTU",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "OPTIMUM COMMUNICATIONS INC CLASS A left IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "ticker": "OSS",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "ONE STOP SYSTEMS INC left IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "ticker": "PAL",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "PROFICIENT AUTO LOGISTICS left IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "ticker": "PLBY",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "PLAYBOY INC left IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "ticker": "QTRX",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "QUANTERIX left IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "ticker": "RAIL",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "FREIGHTCAR AMERICA INC left IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "ticker": "RFIL",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "RF INDUSTRIES LTD left IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "ticker": "SES",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "SES AI CLASS A left IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "ticker": "SHIM",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "SHIMMICK CORP left IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "ticker": "SIDU",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "SIDUS SPACE INC CLASS A left IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "ticker": "SMID",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "SMITH MIDLAND CORP left IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "ticker": "SPRB",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "SPRUCE BIOSCIENCES left IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "ticker": "STXS",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "STEREOTAXIS INC left IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "ticker": "TCX",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "TUCOWS INC left IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "ticker": "TENX",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "TENAX THERAPEUTICS INC left IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "ticker": "TNXP",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "TONIX PHARMACEUTICALS HOLDING left IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "ticker": "TRAK",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "REPOSITRAK INC left IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "ticker": "TWST",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "TWIST BIOSCIENCE left IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "ticker": "UMBF",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "UMB FINANCIAL left IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "ticker": "UNCY",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "UNICYCIVE THERAPEUTICS INC left IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "ticker": "URG",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "UR ENERGY INC left IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "ticker": "VENU",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "VENU HOLDING CORP left IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "ticker": "VSAT",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "VIASAT INC left IWM"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "removed",
+      "ticker": "VYGR",
+      "old_ticker": "",
+      "etfs": "IWM",
+      "detail": "VOYAGER THERAPEUTICS left IWM"
+    }
+  ]
 }
