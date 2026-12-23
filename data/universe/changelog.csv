@@ -257,3 +257,15 @@ date,type,ticker,old_ticker,etfs,detail
 2026-12-22,removed,CNTX,,IWM,CONTEXT THERAPEUTICS INC left IWM
 2026-12-22,removed,MOS,,SPY,MOSAIC CO/THE left SPY
 2026-12-22,removed,NMRA,,IWM,NEUMORA THERAPEUTICS INC left IWM
+2026-12-23,added,ANT,,QQQ,Anthropic PBC joined QQQ
+2026-12-23,added,MDLN,,QQQ,Medline Inc joined QQQ
+2026-12-23,removed,ALNY,,QQQ,Alnylam Pharmaceuticals Inc left QQQ
+2026-12-23,removed,CRWV,,QQQ,CoreWeave Inc left QQQ
+2026-12-23,removed,OPAL,,IWM,OPAL FUELS CLASS A left IWM
+2026-12-23,removed,SES,,IWM,SES AI CLASS A left IWM
+2026-12-23,index change,DXCM,,SPY,"was SPY,QQQ, now SPY"
+2026-12-23,index change,GM,,"SPY,QQQ","was SPY, now SPY,QQQ"
+2026-12-23,index change,HLT,,"SPY,QQQ","was SPY, now SPY,QQQ"
+2026-12-23,index change,KMB,,"SPY,QQQ","was SPY, now SPY,QQQ"
+2026-12-23,index change,MCHP,,SPY,"was SPY,QQQ, now SPY"
+2026-12-23,index change,ODFL,,SPY,"was SPY,QQQ, now SPY"
