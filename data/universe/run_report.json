@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "funds": [
     {
       "etf": "SPY",
@@ -30,102 +30,5 @@
     "IWM": 1964,
     "DIA": 30
   },
-  "changes_today": [
-    {
-      "date": "2026-12-23",
-      "type": "added",
-      "ticker": "ANT",
-      "old_ticker": "",
-      "etfs": "QQQ",
-      "detail": "Anthropic PBC joined QQQ"
-    },
-    {
-      "date": "2026-12-23",
-      "type": "added",
-      "ticker": "MDLN",
-      "old_ticker": "",
-      "etfs": "QQQ",
-      "detail": "Medline Inc joined QQQ"
-    },
-    {
-      "date": "2026-12-23",
-      "type": "removed",
-      "ticker": "ALNY",
-      "old_ticker": "",
-      "etfs": "QQQ",
-      "detail": "Alnylam Pharmaceuticals Inc left QQQ"
-    },
-    {
-      "date": "2026-12-23",
-      "type": "removed",
-      "ticker": "CRWV",
-      "old_ticker": "",
-      "etfs": "QQQ",
-      "detail": "CoreWeave Inc left QQQ"
-    },
-    {
-      "date": "2026-12-23",
-      "type": "removed",
-      "ticker": "OPAL",
-      "old_ticker": "",
-      "etfs": "IWM",
-      "detail": "OPAL FUELS CLASS A left IWM"
-    },
-    {
-      "date": "2026-12-23",
-      "type": "removed",
-      "ticker": "SES",
-      "old_ticker": "",
-      "etfs": "IWM",
-      "detail": "SES AI CLASS A left IWM"
-    },
-    {
-      "date": "2026-12-23",
-      "type": "index change",
-      "ticker": "DXCM",
-      "old_ticker": "",
-      "etfs": "SPY",
-      "detail": "was SPY,QQQ, now SPY"
-    },
-    {
-      "date": "2026-12-23",
-      "type": "index change",
-      "ticker": "GM",
-      "old_ticker": "",
-      "etfs": "SPY,QQQ",
-      "detail": "was SPY, now SPY,QQQ"
-    },
-    {
-      "date": "2026-12-23",
-      "type": "index change",
-      "ticker": "HLT",
-      "old_ticker": "",
-      "etfs": "SPY,QQQ",
-      "detail": "was SPY, now SPY,QQQ"
-    },
-    {
-      "date": "2026-12-23",
-      "type": "index change",
-      "ticker": "KMB",
-      "old_ticker": "",
-      "etfs": "SPY,QQQ",
-      "detail": "was SPY, now SPY,QQQ"
-    },
-    {
-      "date": "2026-12-23",
-      "type": "index change",
-      "ticker": "MCHP",
-      "old_ticker": "",
-      "etfs": "SPY",
-      "detail": "was SPY,QQQ, now SPY"
-    },
-    {
-      "date": "2026-12-23",
-      "type": "index change",
-      "ticker": "ODFL",
-      "old_ticker": "",
-      "etfs": "SPY",
-      "detail": "was SPY,QQQ, now SPY"
-    }
-  ]
+  "changes_today": []
 }
