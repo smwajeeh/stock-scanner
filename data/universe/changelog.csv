@@ -271,3 +271,5 @@ date,type,ticker,old_ticker,etfs,detail
 2026-12-23,index change,ODFL,,SPY,"was SPY,QQQ, now SPY"
 2026-12-25,download problem,,,QQQ,"last good copy (download failed: ParserError: Error tokenizing data. C error: Expected 1 fields in line 11, saw 13
 )"
+2026-12-30,download problem,,,QQQ,"last good copy (download failed: ParserError: Error tokenizing data. C error: Expected 1 fields in line 11, saw 13
+)"

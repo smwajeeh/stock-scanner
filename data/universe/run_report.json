@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "funds": [
     {
       "etf": "SPY",
@@ -9,7 +9,7 @@
     {
       "etf": "QQQ",
       "holdings": 101,
-      "source": "downloaded"
+      "source": "last good copy (download failed: ParserError: Error tokenizing data. C error: Expected 1 fields in line 11, saw 13\n)"
     },
     {
       "etf": "IWM",
@@ -30,5 +30,14 @@
     "IWM": 1964,
     "DIA": 30
   },
-  "changes_today": []
+  "changes_today": [
+    {
+      "date": "2026-12-30",
+      "type": "download problem",
+      "ticker": "",
+      "old_ticker": "",
+      "etfs": "QQQ",
+      "detail": "last good copy (download failed: ParserError: Error tokenizing data. C error: Expected 1 fields in line 11, saw 13\n)"
+    }
+  ]
 }
