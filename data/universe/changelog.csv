@@ -273,3 +273,5 @@ date,type,ticker,old_ticker,etfs,detail
 )"
 2026-12-30,download problem,,,QQQ,"last good copy (download failed: ParserError: Error tokenizing data. C error: Expected 1 fields in line 11, saw 13
 )"
+2026-12-31,removed,SMTI,,IWM,SANARA MEDTECH left IWM
+2026-12-31,removed,VRNS,,IWM,VARONIS SYSTEMS left IWM
