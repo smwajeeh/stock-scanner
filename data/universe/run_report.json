@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "funds": [
     {
       "etf": "SPY",
@@ -30,22 +30,5 @@
     "IWM": 1962,
     "DIA": 30
   },
-  "changes_today": [
-    {
-      "date": "2026-12-31",
-      "type": "removed",
-      "ticker": "SMTI",
-      "old_ticker": "",
-      "etfs": "IWM",
-      "detail": "SANARA MEDTECH left IWM"
-    },
-    {
-      "date": "2026-12-31",
-      "type": "removed",
-      "ticker": "VRNS",
-      "old_ticker": "",
-      "etfs": "IWM",
-      "detail": "VARONIS SYSTEMS left IWM"
-    }
-  ]
+  "changes_today": []
 }
